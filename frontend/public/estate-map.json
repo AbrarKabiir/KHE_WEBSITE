@@ -1,0 +1,412 @@
+{
+  "viewBox": [
+    0,
+    0,
+    1000,
+    600
+  ],
+  "sourceStatus": "Illustrative reconstruction traced from the estate's photographed signboard. Relative positions and compass orientation are verified against the sign. Dimensions and individual trees are schematic.",
+  "coordinateSystem": "Drawing units, with the origin at the upper left.",
+  "compass": {
+    "top": "South",
+    "right": "West",
+    "bottom": "North",
+    "left": "East"
+  },
+  "buildings": [
+    {
+      "id": "B-01",
+      "x": 92.0,
+      "y": 325.4,
+      "width": 77.8,
+      "height": 23.4,
+      "rotation": 0
+    },
+    {
+      "id": "B-02",
+      "x": 170.8,
+      "y": 382.2,
+      "width": 77.8,
+      "height": 23.4,
+      "rotation": 0
+    },
+    {
+      "id": "B-03",
+      "x": 274.2,
+      "y": 379.7,
+      "width": 77.8,
+      "height": 23.4,
+      "rotation": 0
+    },
+    {
+      "id": "B-04",
+      "x": 299.7,
+      "y": 289.4,
+      "width": 77.8,
+      "height": 23.4,
+      "rotation": 0
+    },
+    {
+      "id": "B-05",
+      "x": 425.0,
+      "y": 286.1,
+      "width": 77.8,
+      "height": 23.4,
+      "rotation": 0
+    },
+    {
+      "id": "B-06",
+      "x": 425.0,
+      "y": 377.2,
+      "width": 77.8,
+      "height": 23.4,
+      "rotation": 0
+    },
+    {
+      "id": "B-07",
+      "x": 529.0,
+      "y": 375.4,
+      "width": 77.8,
+      "height": 23.4,
+      "rotation": 0
+    },
+    {
+      "id": "B-08",
+      "x": 529.0,
+      "y": 282.5,
+      "width": 77.8,
+      "height": 23.4,
+      "rotation": 0
+    },
+    {
+      "id": "B-09",
+      "x": 655.0,
+      "y": 373.6,
+      "width": 77.8,
+      "height": 23.4,
+      "rotation": 0
+    },
+    {
+      "id": "B-10",
+      "x": 653.6,
+      "y": 280.0,
+      "width": 77.8,
+      "height": 23.4,
+      "rotation": 0
+    },
+    {
+      "id": "B-11",
+      "x": 677.0,
+      "y": 188.2,
+      "width": 77.8,
+      "height": 23.4,
+      "rotation": 0
+    },
+    {
+      "id": "B-12",
+      "x": 788.2,
+      "y": 184.6,
+      "width": 77.8,
+      "height": 23.4,
+      "rotation": 0
+    }
+  ],
+  "roads": [
+    {
+      "id": "central-road",
+      "points": [
+        [
+          135.2,
+          348.8
+        ],
+        [
+          212.6,
+          347.0
+        ],
+        [
+          359.5,
+          344.1
+        ],
+        [
+          592.0,
+          340.5
+        ],
+        [
+          741.4,
+          336.9
+        ]
+      ]
+    },
+    {
+      "id": "middle-road",
+      "points": [
+        [
+          246.8,
+          253.4
+        ],
+        [
+          361.3,
+          251.9
+        ],
+        [
+          591.3,
+          246.2
+        ],
+        [
+          707.6,
+          244.0
+        ]
+      ]
+    },
+    {
+      "id": "gate-one-drive",
+      "points": [
+        [
+          342.2,
+          419.3
+        ],
+        [
+          358.8,
+          368.2
+        ],
+        [
+          359.5,
+          343.7
+        ],
+        [
+          361.3,
+          251.9
+        ]
+      ]
+    },
+    {
+      "id": "gate-two-drive",
+      "points": [
+        [
+          593.5,
+          418.6
+        ],
+        [
+          592.0,
+          340.5
+        ],
+        [
+          591.3,
+          246.2
+        ],
+        [
+          589.5,
+          155.1
+        ]
+      ]
+    },
+    {
+      "id": "upper-road",
+      "points": [
+        [
+          556.4,
+          156.9
+        ],
+        [
+          589.5,
+          155.1
+        ],
+        [
+          830.0,
+          147.9
+        ]
+      ]
+    },
+    {
+      "id": "b01-access",
+      "points": [
+        [
+          61.4,
+          291.5
+        ],
+        [
+          213.3,
+          288.3
+        ],
+        [
+          212.6,
+          347.0
+        ]
+      ]
+    }
+  ],
+  "boundary": [
+    [
+      37.3,
+      419.3
+    ],
+    [
+      41.6,
+      257.0
+    ],
+    [
+      240.0,
+      252.3
+    ],
+    [
+      238.2,
+      168.8
+    ],
+    [
+      408.1,
+      163.7
+    ],
+    [
+      416.0,
+      128.1
+    ],
+    [
+      947.0,
+      98.2
+    ],
+    [
+      809.1,
+      415.0
+    ]
+  ],
+  "landmarks": [
+    {
+      "id": "gate-1",
+      "name": "Gate 1",
+      "x": 342.2,
+      "y": 419.3
+    },
+    {
+      "id": "gate-2",
+      "name": "Gate 2",
+      "x": 593.5,
+      "y": 418.6
+    },
+    {
+      "id": "playground",
+      "name": "Playground",
+      "x": 486.2,
+      "y": 193.6
+    },
+    {
+      "id": "mosque",
+      "name": "Mosque",
+      "x": 761.6,
+      "y": 334.0
+    }
+  ],
+  "surroundingRoads": [
+    {
+      "id": "bazar-road",
+      "points": [
+        [
+          -16.0,
+          459.6
+        ],
+        [
+          804.8,
+          449.2
+        ],
+        [
+          849.8,
+          447.4
+        ]
+      ],
+      "name": "Kallyanpur Natun Bazar Road"
+    },
+    {
+      "id": "salam-road",
+      "points": [
+        [
+          844.4,
+          539.2
+        ],
+        [
+          849.8,
+          447.4
+        ],
+        [
+          974.0,
+          117.3
+        ]
+      ],
+      "name": "Darus Salam Road"
+    }
+  ],
+  "vegetation": [
+    {
+      "id": "west-grove",
+      "name": "Grove beside the playground",
+      "points": [
+        [
+          240.7,
+          169.5
+        ],
+        [
+          408.1,
+          163.7
+        ],
+        [
+          409.2,
+          239.0
+        ],
+        [
+          243.2,
+          245.1
+        ]
+      ]
+    },
+    {
+      "id": "edge-grove",
+      "name": "Roadside trees",
+      "points": [
+        [
+          844.4,
+          148.6
+        ],
+        [
+          930.8,
+          130.6
+        ],
+        [
+          842.6,
+          356.3
+        ],
+        [
+          794.0,
+          330.4
+        ],
+        [
+          808.4,
+          249.4
+        ]
+      ]
+    }
+  ],
+  "playgroundOutline": [
+    [
+      416.0,
+      161.2
+    ],
+    [
+      555.7,
+      155.8
+    ],
+    [
+      555.7,
+      227.8
+    ],
+    [
+      416.0,
+      232.1
+    ]
+  ],
+  "nearby": [
+    {
+      "id": "college",
+      "name": "Mirpur Bangla College",
+      "x": 930.8,
+      "y": 323.2
+    }
+  ]
+}

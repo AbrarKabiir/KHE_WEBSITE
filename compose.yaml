@@ -1,0 +1,45 @@
+name: kallyanpur-estate
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: khe
+      POSTGRES_USER: khe
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?Set DATABASE_PASSWORD for local PostgreSQL}
+    volumes:
+      - estate_database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U khe -d khe"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: jdbc:postgresql://database:5432/khe
+      DATABASE_USER: khe
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      SESSION_COOKIE_SECURE: "false"
+      SPRING_PROFILES_ACTIVE: local
+      KHE_LOCAL_OFFICE_PHONE: ${KHE_LOCAL_OFFICE_PHONE:-}
+      KHE_LOCAL_OFFICE_PASSWORD: ${KHE_LOCAL_OFFICE_PASSWORD:-}
+      KHE_LOCAL_OFFICE_ROLE: ${KHE_LOCAL_OFFICE_ROLE:-OFFICE_STAFF}
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        KHE_API_ORIGIN: http://api:8080
+        KHE_PUBLIC_ORIGIN: ${KHE_PUBLIC_ORIGIN:-}
+    environment:
+      KHE_API_ORIGIN: http://api:8080
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:3000:3000"
+volumes:
+  estate_database:

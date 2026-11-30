@@ -1,0 +1,13 @@
+asssets/
+**/node_modules/
+**/.next/
+**/target/
+**/*.tsbuildinfo
+**/test-results/
+**/playwright-report/
+.env
+.env.local
+.tools/
+.tmp/
+.local/
+*.log

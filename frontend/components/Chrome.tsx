@@ -1,0 +1,98 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { CircleUserRound, Menu, X } from "lucide-react";
+import Brand from "./Brand";
+const nav = [
+  ["Home", "/"],
+  ["Explore", "/explore"],
+  ["Community", "/community"],
+  ["Notices", "/notices"],
+  ["Memories", "/memories"],
+  ["Find a Home", "/find-a-home"],
+  ["About", "/about"],
+];
+export function Header() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  return (
+    <header className={path === "/" ? "masthead masthead-arrival" : "masthead"}>
+      <div className="nav-inner">
+        <Link
+          href="/"
+          className="brand-link"
+          onClick={() => setOpen(false)}
+        >
+          <Brand />
+        </Link>
+        <nav
+          className={open ? "main-nav expanded" : "main-nav"}
+          aria-label="Main"
+          id="site-menu"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setOpen(false);
+          }}
+        >
+          {nav.map(([title, href]) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={path === href ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {title}
+            </Link>
+          ))}
+        </nav>
+        <Link
+          href="/portal"
+          className="portal-link"
+          onClick={() => setOpen(false)}
+        >
+          <CircleUserRound size={17} />
+          Resident Portal
+        </Link>
+        <button
+          className="menu-toggle"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-controls="site-menu"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+      </div>
+    </header>
+  );
+}
+export function Footer() {
+  return (
+    <footer className="footer">
+      <div className="shell footer-body">
+        <div>
+          <Link href="/" className="brand-link">
+            <Brand />
+          </Link>
+          <p>Dhaka, Bangladesh · Established 1984</p>
+        </div>
+        <div>
+          <strong>Society office</strong>
+          <p>
+            B-06, Flat 01 · First floor
+            <br />
+            Right portion, right of the staircase
+          </p>
+        </div>
+        <div className="foot-links">
+          <Link href="/explore">Estate map</Link>
+          <Link href="/portal">Resident portal</Link>
+          <Link href="/information">Privacy, terms & accessibility</Link>
+        </div>
+      </div>
+      <div className="shell copyright">
+        © {new Date().getFullYear()} Kallyanpur Housing Estate
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,85 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import { House } from "lucide-react";
+import { useResource, Vacancy, dateLabel, titles } from "../lib/api";
+import { Field, ServiceState } from "./Common";
+export default function Rentals() {
+  const store = useResource<Vacancy[]>("/vacancies");
+  const [building, setBuilding] = useState(""),
+    [floor, setFloor] = useState(""),
+    [portion, setPortion] = useState("");
+  const rows = store.data?.filter(
+    (v) =>
+      (!building || v.building === building) &&
+      (!floor || v.floor === +floor) &&
+      (!portion || v.portion === portion),
+  );
+  return (
+    <>
+      <div className="filters">
+        <Field label="Building">
+          <select value={building} onChange={(e) => setBuilding(e.target.value)}>
+            <option value="">All buildings</option>
+            {Array.from(
+              { length: 12 },
+              (_, i) => "B-" + String(i + 1).padStart(2, "0"),
+            ).map((n) => (
+              <option key={n}>{n}</option>
+            ))}
+          </select>
+        </Field>
+        <Field label="Floor">
+          <select value={floor} onChange={(e) => setFloor(e.target.value)}>
+            <option value="">All floors</option>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <option key={n}>{n}</option>
+            ))}
+          </select>
+        </Field>
+        <Field label="Portion">
+          <select value={portion} onChange={(e) => setPortion(e.target.value)}>
+            <option value="">Both portions</option>
+            <option value="LEFT">Left</option>
+            <option value="RIGHT">Right</option>
+          </select>
+        </Field>
+      </div>
+      <ServiceState {...store} />
+      {rows &&
+        (rows.length ? (
+          <div className="stack">
+            {rows.map((v, i) => (
+              <article key={i} className="entry">
+                <small>Available for rent</small>
+                <h2>
+                  {v.building}
+                  {v.flat ? " · Flat " + v.flat : ""}
+                </h2>
+                <p>
+                  Floor {v.floor} · {titles(v.portion)} portion
+                  {v.side ? " · " + titles(v.side) + " of stairs" : ""}
+                </p>
+                <p className="meta">
+                  Verified {dateLabel(v.verifiedOn)} · Listed through{" "}
+                  {dateLabel(v.expiresOn)}
+                </p>
+                <Link href={"/explore?building=" + v.building}>
+                  View building
+                </Link>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="empty">
+            <House />
+            <p>
+              {store.data?.length
+                ? "No rentals match your selection."
+                : "There are currently no office-approved rental listings."}
+            </p>
+          </div>
+        ))}
+    </>
+  );
+}

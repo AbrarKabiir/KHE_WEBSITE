@@ -84,6 +84,7 @@ export default function Arrival() {
       className="arrival"
       aria-label="Welcome to Kallyanpur Housing Estate"
     >
+      <a className="skip" href="#around-the-estate">Skip the introduction</a>
       <div className="arrival-atmosphere">
         <div className="arrival-camera">
           {views.map((shot,i) => <img className="arrival-image" key={shot.file}
@@ -97,8 +98,9 @@ export default function Arrival() {
         <div className="hero-main">
           <div className="overline hero-kicker">
             <span />
-            Kallyanpur, Dhaka <i /> Est. 1984
+            Kallyanpur, Dhaka <i /> Established 1984
           </div>
+          <div className="hero-monogram" aria-hidden="true">KHE<span>.</span></div>
           <h1>
             <span className="title-line"><span>A little heaven</span></span>{" "}
             <span className="title-line"><em>in the heart of Dhaka.</em></span>

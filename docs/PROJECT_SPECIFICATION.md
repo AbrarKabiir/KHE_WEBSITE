@@ -115,7 +115,7 @@ Left portion:
 
 **Mandatory front-view layout for all twelve buildings**
 
-Every staircase façade faces the playground. Use the centre of the playing field as the reference direction for the schematic model, keep each building anchored at its signboard location, and label the society office on the map.
+Preserve the original signboard-based position, footprint and angle of all twelve buildings. Place the entrances, staircases and flats on the opposite long face from the first version, maintaining the prescribed left/right order when viewed from the new front. Show the society office at B-06 Flat 01 on the map.
 
 Viewed from the front, the left portion contains flats 11–20 and the right portion contains flats 01–10. Each portion has its own independent staircase. Even flats are on the left side of their own staircase and odd flats on the right. Read each row from the viewer's left to right.
 

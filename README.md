@@ -43,6 +43,12 @@ npm.cmd run dev -- --hostname 127.0.0.1 --port 3207
 
 Open [the local development site](http://127.0.0.1:3207) or [the estate explorer](http://127.0.0.1:3207/explore). On macOS or Linux use `export NAME=value` for environment variables and `npm` in place of `npm.cmd`.
 
+### Preview the sample estate
+
+For a populated demonstration, set `$env:KHE_DEMO_PREVIEW = 'true'` before starting the disposable API above. In the frontend terminal, set `$env:NEXT_PUBLIC_KHE_DEMO = 'true'` before starting Next.js or building it. Both services must use loopback. Each fresh API run recreates the sample records and generates the two demo accounts’ credentials.
+
+Find a Home shows three sample vacancies. Open Resident Portal and choose **Enter resident demo** or **Enter office demo** to explore bills, simulated payments, maintenance, events and approvals. Sign out to switch roles.
+
 ### Check the inventory
 
 From a separate PowerShell terminal, check the data through the frontend proxy. For a Compose installation, substitute port 3000.

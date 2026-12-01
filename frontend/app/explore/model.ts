@@ -101,7 +101,8 @@ function buildingMesh(
   vacancies: Vacancy[],
   flatView: boolean,
 ) {
-  const mesh: Face[] = [];
+  const shell: Face[] = [];
+  const facade: Face[] = [];
   const w = b.width,
     d = b.depth,
     storey = 4.7,
@@ -109,17 +110,17 @@ function buildingMesh(
   const wall = selected ? selectedShades : shades;
   for (const portion of ["LEFT", "RIGHT"] as const) {
     const center = w * (portion === "LEFT" ? -0.25 : 0.25);
-    box(mesh, center, 0, 0, w * 0.48, height, d, wall);
-    box(mesh, center, height, 0, w * 0.49, 0.9, d * 1.03, wall);
+    box(shell, center, 0, 0, w * 0.48, height, d, wall);
+    box(shell, center, height, 0, w * 0.49, 0.9, d * 1.03, wall);
     if (flatView) {
       // The entrance step identifies the front of each portion in plan view.
-      box(mesh, center, 0, d / 2 + 0.9, w * 0.12, 0.45, 1.8, wall);
+      box(facade, center, 0, d / 2 + 0.9, w * 0.12, 0.45, 1.8, wall);
       continue;
     }
     for (let floor = 1; floor <= 5; floor++) {
       const base = (floor - 1) * storey;
       const stairWidth = w * 0.041;
-      mesh.push({
+      facade.push({
         vertices: [
           [center - stairWidth, base + 0.2, d / 2 + 0.04],
           [center + stairWidth, base + 0.2, d / 2 + 0.04],
@@ -139,7 +140,7 @@ function buildingMesh(
         const listed = vacancies.some(
           (v) => v.flat === unit.flat && v.building === b.id,
         );
-        mesh.push({
+        facade.push({
           vertices: [
             [windowX - half, base + 1.3, d / 2 + 0.08],
             [windowX + half, base + 1.3, d / 2 + 0.08],
@@ -153,7 +154,7 @@ function buildingMesh(
           window: true,
         });
         // Two windows and the sill make each apartment readable from the lane.
-        mesh.push(
+        facade.push(
           {
             vertices: [
               [windowX - 0.19, base + 1.3, d / 2 + 0.1],
@@ -183,17 +184,21 @@ function buildingMesh(
   const a = b.angle,
     c = Math.cos(a),
     s = Math.sin(a);
-  const toWorld = ([x, y, z]: Vertex): Vertex => [
-    b.x + x * c - z * s,
-    y,
-    b.z + x * s + z * c,
-  ];
-  return mesh.map((face) => ({
-    ...face,
-    building: b.id,
-    vertices: face.vertices.map(toWorld),
-    surfaceDepth: face.surfaceDepth && toWorld(face.surfaceDepth),
-  }));
+  function place(faces: Face[], facing: 1 | -1) {
+    const toWorld = ([x, y, z]: Vertex): Vertex => [
+      b.x + facing * (x * c - z * s),
+      y,
+      b.z + facing * (x * s + z * c),
+    ];
+    return faces.map((face) => ({
+      ...face,
+      building: b.id,
+      vertices: face.vertices.map(toWorld),
+      surfaceDepth: face.surfaceDepth && toWorld(face.surfaceDepth),
+    }));
+  }
+  // Rotate only the entrance steps, staircases and flats around the original shell.
+  return [...place(shell, 1), ...place(facade, -1)];
 }
 
 function flatFace(

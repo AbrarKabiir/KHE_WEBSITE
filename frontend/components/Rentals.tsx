@@ -50,7 +50,13 @@ export default function Rentals() {
         (rows.length ? (
           <div className="stack">
             {rows.map((v, i) => (
-              <article key={i} className="entry">
+              <article key={i} className="entry rental-entry">
+                <div className="rental-elevation" aria-hidden="true">
+                  {[5,4,3,2,1].map(level => <span key={level} data-listed={level === v.floor}>
+                    <i data-selected={level === v.floor && v.portion === "LEFT"}></i>
+                    <i data-selected={level === v.floor && v.portion === "RIGHT"}></i>
+                  </span>)}
+                </div>
                 <small>Available for rent</small>
                 <h2>
                   {v.building}
@@ -64,7 +70,7 @@ export default function Rentals() {
                   Verified {dateLabel(v.verifiedOn)} · Listed through{" "}
                   {dateLabel(v.expiresOn)}
                 </p>
-                <Link href={"/explore?building=" + v.building}>
+                <Link href={"/explore?building=" + v.building + "&floor=" + v.floor + (v.flat ? "&flat=" + v.flat : "")}>
                   View building
                 </Link>
               </article>

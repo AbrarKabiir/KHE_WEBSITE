@@ -8,18 +8,43 @@ const site = (baseURL: string | undefined) =>
   process.env.KHE_WEB_URL ?? baseURL ?? "http://127.0.0.1:3207";
 const flat = (n: number) => String(n).padStart(2, "0");
 
-test("all 240 windows sit on the facade facing the traced playground", () => {
+test("all twelve shells follow the drawing, with both staircases and every flat on the opposite face", () => {
   const map = normalizeEstateMap(source as unknown as Parameters<typeof normalizeEstateMap>[0]);
-  const field = map.places.find(p => p.type === "playground")!.position;
-  const faces = makeModel(map,null,buildings.flatMap(schematicUnits),[],false).filter(f=>f.window);
-  expect(faces).toHaveLength(240);
+  const inventory = buildings.flatMap(schematicUnits);
+  const model = makeModel(map, null, inventory, [], false);
+  const plan = makeModel(map, null, inventory, [], true);
+  const xs = source.boundary.map(([x]) => x), zs = source.boundary.map(([,z]) => z);
+  const width = Math.max(...xs) - Math.min(...xs), depth = Math.max(...zs) - Math.min(...zs);
+  const scale = Math.min(855 / width, 350 / depth);
+  expect(map.buildings.map(b => b.id)).toEqual(buildings);
   for (const b of map.buildings) {
-    const dx = field[0] - b.x, dz = field[1] - b.z, distance = Math.hypot(dx,dz);
-    const windows = faces.filter(f=>f.building===b.id);
+    const traced = source.buildings.find(t => t.id === b.id)!;
+    const a = traced.rotation * Math.PI / 180;
+    expect(b.x).toBeCloseTo((traced.x - Math.min(...xs) - width / 2) * scale);
+    expect(b.z).toBeCloseTo((traced.y - Math.min(...zs) - depth / 2) * scale);
+    expect(b.width).toBeCloseTo(traced.width * scale);
+    expect(b.depth).toBeCloseTo(traced.height * scale);
+    expect(b.angle).toBeCloseTo(a);
+    const drawingZ = (x: number, z: number) => (z - b.z) * Math.cos(a) - (x - b.x) * Math.sin(a);
+    const roof = model.filter(f => f.building === b.id && f.vertices.every(v => v[1] === 24.4));
+    expect(roof).toHaveLength(2);
+    for (const face of roof) {
+      for (const [x,,z] of face.vertices) {
+        expect(Math.abs(drawingZ(x, z))).toBeCloseTo(b.depth * 1.03 / 2);
+      }
+    }
+    const steps = plan.filter(f => f.building === b.id && f.vertices.every(v => v[1] === 0.45));
+    expect(steps).toHaveLength(2);
+    for (const step of steps) {
+      const outerEdge = Math.min(...step.vertices.map(([x,,z]) => drawingZ(x, z)));
+      expect(outerEdge).toBeCloseTo(-b.depth / 2 - 1.8);
+    }
+    const windows = model.filter(f => f.building === b.id && f.window);
     expect(windows).toHaveLength(20);
     for (const face of windows) {
-      const [x,,z] = face.vertices[0];
-      expect(((x-b.x)*dx+(z-b.z)*dz)/distance).toBeCloseTo(b.depth/2+.08,5);
+      for (const [x,,z] of face.vertices) {
+        expect(drawingZ(x, z)).toBeCloseTo(-b.depth / 2 - 0.08);
+      }
     }
   }
 });
@@ -154,8 +179,10 @@ test("published vacancies and withheld flat numbers appear at the permitted leve
       ],
     }),
   );
-  await page.goto(site(baseURL) + "/explore?building=B-03");
+  await page.goto(site(baseURL) + "/explore?building=B-03&floor=1&flat=11");
   await expect(page.getByRole("heading", { name: "B-03" })).toBeVisible();
+  await expect(page.locator(".khe-flat-detail")).toContainText("Flat 11");
+  await expect(page.locator(".khe-flat-detail")).toContainText("Approved rental verified");
   await expect(page.locator(".is-listed")).toHaveCount(1);
   await expect(page.locator(".is-listed")).toHaveAttribute("data-unit", "11");
   await expect(page.locator(".khe-rental-detail li")).toHaveText([

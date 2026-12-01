@@ -6,6 +6,7 @@ import { api, ApiError, change, useResource, Unit } from "../lib/api";
 import { Field, Heading, ServiceState } from "./Common";
 import UnitFields from "./UnitFields";
 import Operations from "./Operations";
+import { useDemoPreview } from "./DemoPreview";
 export type Person = {
   fullName: string;
   phone: string;
@@ -15,6 +16,7 @@ export type Person = {
   permissions?: string | null;
 };
 export default function Portal() {
+  const demo = useDemoPreview();
   const [user, setUser] = useState<Person | null>(null),
     [loading, setLoading] = useState(true),
     [offline, setOffline] = useState(""),
@@ -90,6 +92,20 @@ export default function Portal() {
       setBusy(false);
     }
   }
+  async function enterDemo(seat: "resident" | "office") {
+    setBusy(true);
+    setProblem("");
+    setFeedback("");
+    try {
+      const credentials = await change("/demo/access", new URLSearchParams({ seat })) as {username:string; password:string; otp:string};
+      await change("/login", new URLSearchParams(credentials));
+      setUser(await api<Person>("/me"));
+    } catch (e) {
+      setProblem(e instanceof ApiError && e.status === 429 ? "The office authenticator is renewing. Try again in 30 seconds." : (e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
   async function logout() {
     try {
       await change("/logout");
@@ -144,6 +160,10 @@ export default function Portal() {
               reload={() => retry((i) => i + 1)}
             />
           )}
+          {demo && <aside className="demo-desk" id="demo-access"><p className="eyebrow">Local demonstration</p><h2>Try the society services.</h2><p>Explore sample bills, maintenance requests and office approvals. Payments are simulated.</p><div className="actions">
+            <button type="button" disabled={busy} className="button primary" onClick={() => enterDemo("resident")}>Enter resident demo</button>
+            <button type="button" disabled={busy} className="secondary" onClick={() => enterDemo("office")}>Enter office demo</button>
+          </div></aside>}
           <div className="panel">
             <div className="tabs">
               {["Sign in", "Register", "Recover account"].map((m) => (

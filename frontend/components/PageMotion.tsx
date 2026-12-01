@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const targets = ".chapter,.section-lead,.feature-inner > div:first-child,.closing > div,.split-page,.gallery-button,.page-heading,.prose";
+const targets = ".story-copy,.story-heading,.photo-pair figure,.lane-portrait,.section-lead,.closing > div,.split-page,.gallery-button,.page-heading,.prose";
 
 export default function PageMotion() {
   const path = usePathname();

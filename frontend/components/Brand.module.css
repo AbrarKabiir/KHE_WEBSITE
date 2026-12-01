@@ -1,0 +1,38 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: .65rem;
+}
+.plate {
+  display: grid;
+  place-items: center;
+  width: 4.75rem;
+  padding: .3rem .35rem;
+  box-sizing: border-box;
+  border-radius: .22rem;
+  background: #f7f7ed;
+}
+.plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.name {
+  font: 400 1.25rem/1.1 var(--serif);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.name span {
+  display: block;
+  margin-top: .2rem;
+  font: 600 .63rem/1.2 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+@media (max-width: 650px) {
+  .brand { gap: .4rem; }
+  .plate { width: 3.5rem; }
+  .name { font-size: 1rem; }
+  .name span { font-size: .56rem; }
+}

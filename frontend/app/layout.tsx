@@ -5,8 +5,10 @@ import "@fontsource/dm-sans/latin-400.css";
 import "@fontsource/dm-sans/latin-500.css";
 import "@fontsource/dm-sans/latin-600.css";
 import "./globals.css";
+import "./editorial.css";
 import { Header, Footer } from "../components/Chrome";
 import PageMotion from "../components/PageMotion";
+import { DemoProvider } from "../components/DemoPreview";
 export const metadata: Metadata = {
   ...(process.env.KHE_PUBLIC_ORIGIN
     ? {
@@ -36,10 +38,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Header />
+        <DemoProvider><Header />
         <PageMotion />
         <main id="main">{children}</main>
-        <Footer />
+        <Footer /></DemoProvider>
       </body>
     </html>
   );

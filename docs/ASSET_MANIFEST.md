@@ -4,6 +4,8 @@ The repository contains 80 JPEG files across seven photography and event folders
 
 ## Public photo derivatives
 
+The society's green tree, swing and roof logo was supplied as `asssets/brand/KHE LOGO.png` (SHA-256 `b8ed1fba25adfc3adf4c1975099a6c65411230552bd194c3b4b50cc975e623bd`). The header and footer use `frontend/public/brand/khe.webp`, a 320-pixel-wide transparent export with the empty margins trimmed. The 64-pixel browser icon in `frontend/app/icon.png` uses the same artwork on ivory.
+
 The website loads JPEG derivatives from `frontend/public/photos`. Each image was re-encoded into a clean bitmap to remove source metadata. The longest edge is at most 1,120 pixels, except the hero at 1,440 pixels. The source pixels have been preserved without upscaling. The selected program image shows anonymous silhouettes. Identifiable resident and child portraits, personal contact details and the financial document stay in the private source collection.
 
 | Public file | Source under `asssets/` | Accessible description |
@@ -113,7 +115,7 @@ The table lists each original and its treatment. Event posters and ticket images
 
 The signboard confirms B-01 on the drawing's far-left side. The printed compass places south at the top, north at the bottom, east on the left and west on the right. The lower row runs B-02, B-03, B-06, B-07, B-09. The middle row runs B-04, B-05, B-08, B-10. B-11 and B-12 sit on the upper right. Both entrance gates, the playground, the mosque, the roads and the stepped estate outline were checked against the original.
 
-The surrounding road labels translate to Kallyanpur Natun Bazar Road and Darus Salam Road. Mirpur Bangla College is across Darus Salam Road. `frontend/public/estate-map.json` traces the signboard in normalized illustration units. It includes the building centers, roads, boundary, two major vegetation zones, surrounding road labels and the playing-field outline. The project owner confirmed that all façades face the playground. The renderer derives each schematic bearing from the building centre to the playground landmark. Individual trees, building dimensions and road widths are schematic.
+The surrounding road labels translate to Kallyanpur Natun Bazar Road and Darus Salam Road. Mirpur Bangla College is across Darus Salam Road. `frontend/public/estate-map.json` traces the signboard in normalized illustration units. It includes the building centers and rotations, roads, boundary, two major vegetation zones, surrounding road labels and the playing-field outline. Each building follows its original traced footprint. The flats and staircase entrances on all twelve buildings face the opposite side from the first model, toward the top of the original plan. Individual trees, building dimensions and road widths are schematic.
 
 ## Billing sample
 

@@ -75,7 +75,7 @@ function cameraForView(map: EstateMap, view: string, building: string): Camera {
     return {
       x: target.x,
       z: target.z,
-      yaw: -target.angle,
+      yaw: Math.PI - target.angle,
       elevation: 0.095,
       distance: target.depth / 2 + 24,
       zoom: 2.7,
@@ -319,9 +319,16 @@ export default function Explorer() {
     const query = new URLSearchParams(window.location.search);
     const id = query.get("building"),
       level = Number(query.get("floor"));
-    if (id && buildings.includes(id)) setBuilding(id);
-    if (floors.includes(level)) setFloor(level);
-    if (id === "B-06" && level === 1 && query.get("flat") === "01") setFlat("01");
+    if (id && buildings.includes(id)) {
+      setBuilding(id);
+      if (floors.includes(level)) {
+        setFloor(level);
+        const requested = query.get("flat");
+        if (schematicUnits(id).some((u) => u.floor === level && u.flat === requested)) {
+          setFlat(requested);
+        }
+      }
+    }
     if (
       window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 640px)")
         .matches

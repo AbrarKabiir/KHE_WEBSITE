@@ -42,7 +42,7 @@ export default function Overview({ user }: { user: Person }) {
       <p className="body-copy">
         {staff
           ? "Review residency applications, publish notices and keep the estate’s rental availability current."
-          : "Use the tabs above to view your flat, follow service requests and read announcements from the office."}
+          : "Select a section to view your flat, follow service requests and read announcements from the office."}
       </p>
     </section>
   );

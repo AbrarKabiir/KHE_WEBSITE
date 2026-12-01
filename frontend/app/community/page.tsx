@@ -20,6 +20,7 @@ export default function Page() {
           alt="The estate playing field lit up at night"
         />
       </div>
+      <div className="community-spread"><figure><img src="/photos/playground.jpg" loading="lazy" alt="The estate playground"/><figcaption>Cricket, football and afternoons with friends</figcaption></figure><figure><img src="/photos/gathering.jpg" loading="lazy" alt="A community gathering at the estate"/><figcaption>Picnics, Eid and neighbourhood gatherings</figcaption></figure></div>
       <section className="section-space" id="events">
         <div className="section-lead">
           <h2>

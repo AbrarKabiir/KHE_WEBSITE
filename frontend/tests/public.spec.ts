@@ -28,6 +28,22 @@ test("the office pin opens the first-floor office from both maps", async ({page}
 });
 import { resolve } from "node:path";
 
+test("the photograph and model switch works with keyboard and reduced motion", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/");
+  const map = page.locator(".living-map");
+  const photo = map.getByRole("button", {name:"Photograph", exact:true});
+  await photo.focus();
+  await page.keyboard.press("Enter");
+  await expect(photo).toHaveAttribute("aria-pressed","true");
+  await expect(map.locator(".map-photo")).toHaveCSS("opacity","1");
+  await expect(map.locator(".model-layer")).toHaveAttribute("inert","");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  await expect(map.locator(".map-photo")).toHaveCSS("opacity","0");
+  await expect(map.getByRole("button",{name:"Inspect B-12"})).toBeVisible();
+});
+
 test("published society albums display approved photographs beside the curated collection", async ({ page }) => {
   await page.route("**/api/gallery/albums", route => route.fulfill({
     json: [{

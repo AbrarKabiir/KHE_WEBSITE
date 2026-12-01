@@ -83,9 +83,6 @@ export function normalizeEstateMap(src: SourceMap): EstateMap {
         (p.height ??
           (p.id === "playground" ? 49 : p.id === "mosque" ? 20 : 5)) * k,
     }));
-  const playground = places.find((place) => place.type === "playground");
-  if (!playground) throw new Error("The estate drawing needs its playground landmark.");
-  const [fieldX, fieldZ] = playground.position;
   return {
     buildings: src.buildings.map((b) => {
       const [x, z] = point([b.x, b.y]);
@@ -95,8 +92,7 @@ export function normalizeEstateMap(src: SourceMap): EstateMap {
         z,
         width: b.width * k,
         depth: b.height * k,
-        // The staircase facade is local +Z. Aim that face at the field.
-        angle: Math.atan2(x - fieldX, fieldZ - z),
+        angle: b.rotation * Math.PI / 180,
       };
     }),
     roads: src.roads.map((r) => r.points.map(point)),

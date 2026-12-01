@@ -90,7 +90,7 @@ export default function Board({
         (rows.length ? (
           <div className="stack">
             {rows.map((p) => (
-              <article className="entry" key={p.id}>
+              <article className="entry board-post" data-priority={p.priority} key={p.id}>
                 {type === "notices" && (p.pinned || (p.priority && p.priority !== "NORMAL")) &&
                   <p className={p.priority === "EMERGENCY" ? "emergency-notice" : "meta"}>
                     {[p.pinned && "Pinned", p.priority !== "NORMAL" && titles(p.priority)].filter(Boolean).join(" · ")}

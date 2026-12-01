@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { CircleUserRound, Menu, X } from "lucide-react";
 import Brand from "./Brand";
+import { DemoBanner } from "./DemoPreview";
 const nav = [
   ["Home", "/"],
   ["Explore", "/explore"],
@@ -16,6 +17,7 @@ const nav = [
 export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
   return (
     <header className={path === "/" ? "masthead masthead-arrival" : "masthead"}>
       <div className="nav-inner">
@@ -31,7 +33,7 @@ export function Header() {
           aria-label="Main"
           id="site-menu"
           onKeyDown={(e) => {
-            if (e.key === "Escape") setOpen(false);
+            if (e.key === "Escape") { setOpen(false); toggle.current?.focus(); }
           }}
         >
           {nav.map(([title, href]) => (
@@ -54,15 +56,20 @@ export function Header() {
           Resident Portal
         </Link>
         <button
+          ref={toggle}
           className="menu-toggle"
           aria-label={open ? "Close navigation" : "Open navigation"}
           aria-controls="site-menu"
           aria-expanded={open}
-          onClick={() => setOpen(!open)}
+          onClick={() => {
+            setOpen(!open);
+            if (!open) requestAnimationFrame(() => document.querySelector<HTMLAnchorElement>("#site-menu a")?.focus());
+          }}
         >
           {open ? <X /> : <Menu />}
         </button>
       </div>
+      <DemoBanner />
     </header>
   );
 }

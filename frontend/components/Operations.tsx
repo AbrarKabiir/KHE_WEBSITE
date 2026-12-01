@@ -726,8 +726,8 @@ export default function Operations({ user }: { user: Person }) {
     (u) => u.building === user.building && u.flat === user.flat,
   );
   return (
-    <div className="section-space">
-      <div className="tabs">
+    <div className="section-space operations-workspace">
+      <div className="tabs operations-nav" role="group" aria-label="Workspace sections">
         {tabs.map((t) => (
           <button
             key={t}

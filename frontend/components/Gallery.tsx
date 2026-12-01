@@ -118,7 +118,7 @@ export default function Gallery() {
           </button>
         ))}
       </div>
-      <div className="gallery-grid">
+      <div className="gallery-grid exhibition">
         {visible.map((photo, index) => (
           <button
             key={photo.file}

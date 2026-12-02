@@ -1,16 +1,19 @@
 import { expect, test } from "@playwright/test";
 
-test("the arrival camera responds to native scroll and respects reduced motion", async ({page})=>{
-  await page.emulateMedia({reducedMotion:"no-preference"});
+test("Arrival responds to pointer and scroll and becomes static when motion is reduced", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const hero = page.locator(".arrival");
-  await page.mouse.move(750,310);
-  await expect.poll(() => hero.evaluate(el=>el.style.getPropertyValue("--pan-x"))).not.toBe("");
+  const hero = page.locator("#ch-01");
+  await expect(hero.locator(".grain")).toHaveCSS("animation-name", "grain");
+  await page.mouse.click(750,310);
+  await page.mouse.move(800,350);
+  await expect.poll(() => hero.evaluate(el => Number(el.style.getPropertyValue("--mx")))).not.toBe(0);
   await page.mouse.wheel(0,300);
-  await expect.poll(() => hero.evaluate(el=>Number(el.style.getPropertyValue("--travel")))).toBeGreaterThan(0);
-  await page.emulateMedia({reducedMotion:"reduce"});
-  await expect(page.locator(".arrival-camera")).toHaveCSS("animation-name","none");
-  await expect(page.locator(".arrival-atmosphere")).toHaveCSS("transform","none");
+  await expect.poll(() => hero.evaluate(el => Number(el.style.getPropertyValue("--p")))).toBeGreaterThan(0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(hero.locator(".grain")).toHaveCSS("animation-name", "none");
+  await expect(hero.locator("[data-depth]").first()).toHaveCSS("transform","none");
+  await expect(hero.locator(".split-line > span").first()).toHaveCSS("animation-name","none");
 });
 
 test("the office pin opens the first-floor office from both maps", async ({page})=>{
@@ -64,31 +67,36 @@ test("published society albums display approved photographs beside the curated c
   await expect(page.getByRole("button", { name: /^View photograph/ })).toHaveCount(11);
 });
 
-test("the arrival photographs cycle, and the album link opens the gallery", async ({
-  page,
-}) => {
+test("Arrival uses a loaded estate photograph and links to the next chapter", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const arrival = page.getByRole("region", {
-    name: "Welcome to Kallyanpur Housing Estate",
-  });
-  await expect(arrival.getByRole("heading", { level: 1 })).toContainText(
-    "A little heaven",
-  );
-  const picture = arrival.getByRole("img");
-  await expect(picture).toHaveAttribute("src", "/photos/estate-green.jpg");
+  const hero = page.getByRole("region", {name: /The Arrival/});
+  await expect(hero.getByRole("heading", {level: 1})).toHaveAccessibleName("KHE \u2014 Kallyanpur Housing Estate");
+  await expect(hero.locator("[data-tagline] .sr-only")).toHaveText("A little heaven in the heart of Dhaka.");
+  const photo = hero.getByRole("img").locator("img");
+  await expect.poll(() => photo.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator("[data-intro]")).toHaveCount(0);
+  const scroll = hero.getByRole("link", {name: "Scroll to enter"});
+  await scroll.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#around-the-estate$/);
+  await expect(page.locator("#around-the-estate h2")).toBeInViewport();
+});
 
-  await arrival
-    .getByRole("button", { name: "Previous estate photograph" })
-    .click();
-  await expect(picture).toHaveAttribute("src", "/photos/residences.jpg");
-  await arrival.getByRole("button", { name: "Next estate photograph" }).click();
-  await expect(picture).toHaveAttribute("src", "/photos/estate-green.jpg");
-
-  await arrival.getByRole("link", { name: "Browse memories" }).click();
-  await expect(page).toHaveURL(/\/memories$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Memories of KHE.",
-  );
+test("mobile menu contains focus and Escape returns to the trigger", async ({ page }) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.emulateMedia({reducedMotion: "reduce"});
+  await page.goto("/");
+  const trigger = page.getByRole("button", {name:"Open navigation"});
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const menu = page.getByRole("dialog");
+  await expect(menu.getByRole("button", {name:"Close navigation"})).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(menu.getByRole("link", {name:"Resident Portal"})).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toHaveCount(0);
+  await expect(trigger).toBeFocused();
 });
 
 test("album filtering and keyboard navigation keep the viewer within the chosen album", async ({

@@ -25,7 +25,7 @@ try {
   const builtPort = process.env.KHE_TEST_BUILT_SITE === "true" ? await freePort() : 0;
   const nextOrigin = builtPort ? "http://127.0.0.1:" + builtPort : process.env.KHE_TEST_NEXT_ORIGIN;
   const files = nextOrigin ? ["scripts", "tests", "package.json"] :
-    ["app", "components", "lib", "public", "tests", "package.json", "package-lock.json", "next.config.mjs", "tsconfig.json"];
+    ["app", "components", "lib", "public", "tests", "package.json", "package-lock.json", "next.config.mjs", "postcss.config.mjs", "tsconfig.json"];
   for (const name of files) {
     await cp(path.join(frontend, name), path.join(site, name), { recursive: true });
   }

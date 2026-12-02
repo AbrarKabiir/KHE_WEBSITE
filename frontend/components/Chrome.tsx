@@ -5,21 +5,23 @@ import { useRef, useState } from "react";
 import { CircleUserRound, Menu, X } from "lucide-react";
 import Brand from "./Brand";
 import { DemoBanner } from "./DemoPreview";
-const nav = [
-  ["Home", "/"],
-  ["Explore", "/explore"],
-  ["Community", "/community"],
-  ["Notices", "/notices"],
-  ["Memories", "/memories"],
-  ["Find a Home", "/find-a-home"],
-  ["About", "/about"],
-];
+import { PublicNav, PublicFooter } from "./sanctuary/PublicShell";
+
+import { PRIMARY_LINKS } from "./sanctuary/navigation";
+
+function isWorkspace(path: string) {
+  return path === "/portal" || path === "/admin";
+}
 export function Header() {
+  const path = usePathname();
+  return isWorkspace(path) ? <WorkspaceHeader /> : <PublicNav key={path} />;
+}
+function WorkspaceHeader() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   return (
-    <header className={path === "/" ? "masthead masthead-arrival" : "masthead"}>
+    <header className="masthead">
       <div className="nav-inner">
         <Link
           href="/"
@@ -36,7 +38,7 @@ export function Header() {
             if (e.key === "Escape") { setOpen(false); toggle.current?.focus(); }
           }}
         >
-          {nav.map(([title, href]) => (
+          {PRIMARY_LINKS.map(({ label: title, to: href }) => (
             <Link
               key={href}
               href={href}
@@ -74,6 +76,9 @@ export function Header() {
   );
 }
 export function Footer() {
+  const path = usePathname();
+  if (!isWorkspace(path)) return <PublicFooter />;
+
   return (
     <footer className="footer">
       <div className="shell footer-body">

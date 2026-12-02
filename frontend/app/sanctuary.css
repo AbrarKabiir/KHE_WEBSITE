@@ -1,0 +1,222 @@
+@import "tailwindcss/theme.css" layer(theme);
+@source "../components/sanctuary";
+@source "../components/Arrival.tsx";
+@source "../components/PageMotion.tsx";
+
+@font-face {
+  font-family: Geist;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2")
+    format("woff2");
+}
+
+@theme {
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --color-forest-950: #0a1c14;
+  --color-forest-900: #102c21;
+  --color-forest-800: #16392a;
+  --color-forest-700: #214a36;
+  --color-botanical: #426b45;
+  --color-moss: #6a8f60;
+  --color-sage: #a4b89a;
+  --color-mist: #dbe3d3;
+  --color-ivory: #f5f2e9;
+  --color-paper: #ece6d6;
+  --color-sand: #d9cfb6;
+  --color-gold: #c5a46d;
+  --color-gold-soft: #e3cf9f;
+  --color-gold-ink: #7d5f2c;
+  --color-brick: #b5573b;
+  --color-brick-ink: #9a4630;
+  --color-charcoal: #18221d;
+  --color-ink: #14211a;
+  --color-stone: #5d6a62;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+
+  --shadow-e1: 0 1px 2px rgb(16 44 33 / 0.06), 0 1px 1px rgb(16 44 33 / 0.04);
+  --shadow-e2: 0 8px 24px -12px rgb(16 44 33 / 0.22), 0 2px 6px rgb(16 44 33 / 0.06);
+  --shadow-e3: 0 30px 60px -24px rgb(10 28 20 / 0.45), 0 10px 20px -10px rgb(10 28 20 / 0.2);
+
+  --ease-sanctuary: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cinema: cubic-bezier(0.83, 0, 0.17, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes hero-push {
+  from {
+    transform: scale(1.18);
+    filter: blur(6px) saturate(0.6);
+  }
+  to {
+    transform: scale(1.04);
+    filter: blur(0) saturate(0.92);
+  }
+}
+@keyframes rise-in {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes sanctuary-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3%, 2%);
+  }
+  40% {
+    transform: translate(2%, -3%);
+  }
+  60% {
+    transform: translate(-2%, -1%);
+  }
+  80% {
+    transform: translate(3%, 3%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.sanctuary {
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.sanctuary :where(*, ::before, ::after) {
+  border: 0 solid;
+  box-sizing: border-box;
+}
+.sanctuary :where(p, h1, h2, ul, ol) {
+  margin: 0;
+  padding: 0;
+}
+.sanctuary :where(ul, ol) {
+  list-style: none;
+}
+.sanctuary :where(a) {
+  text-decoration: none;
+}
+.sanctuary :where(button) {
+  padding: 0;
+  background: transparent;
+}
+.sanctuary :where(svg) {
+  display: block;
+}
+.sanctuary .eyebrow {
+  margin: 0;
+  font: 400 11px/1.5 var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.sanctuary .display {
+  font: 400 1em/0.92 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.sanctuary .num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.sanctuary .grain {
+  --animate-grain: grain 1.2s steps(6) infinite;
+}
+.sanctuary .grain {
+  pointer-events: none;
+  position: absolute;
+  inset: -50%;
+  opacity: 0.13;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: var(--animate-grain);
+}
+
+.sanctuary .split-line {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.sanctuary .split-line > span {
+  display: inline-block;
+  animation: rise-in 1100ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--i) * 55ms + 700ms);
+}
+.sanctuary .link-underline:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.sanctuary {
+  @tailwind utilities source(none);
+}
+.sanctuary .nav-away:not(:focus-within) {
+  transform: translateY(-100%);
+}
+.sanctuary dialog::backdrop {
+  background: #0a1c14;
+}
+.sanctuary dialog[open] {
+  animation: sanctuary-menu 650ms var(--ease-cinema);
+}
+@keyframes sanctuary-menu {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sanctuary *,
+  .sanctuary *::before,
+  .sanctuary *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .sanctuary #ch-01 [data-depth] {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+.sanctuary [data-intro="playing"] ~ #ch-01 * {
+  animation-play-state: paused !important;
+}
+
+.sanctuary header.text-ivory a:not([href="/portal"]) {
+  text-shadow:
+    1px 0 #0a1c14,
+    -1px 0 #0a1c14,
+    0 1px #0a1c14,
+    0 -1px #0a1c14;
+}
+.sanctuary header.text-ivory .opacity-70 {
+  opacity: 0.9;
+}

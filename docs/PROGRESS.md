@@ -1,5 +1,15 @@
 # KHE implementation progress
 
+## Figma visual baseline and Arrival, 2 December 2026
+
+The private baseline in `.local/arrival-review/reference/` contains 25 screenshots from the locked export at 1440 by 900 and 390 by 844. The capture used the same Latin font families served locally for a repeatable comparison. Desktop and phone captures include the nine chapters, intro, scrolled Arrival and footer. The phone set includes the open menu. Reference and implementation comparisons are in `.local/arrival-review/` outside the public build.
+
+The public shell reuses the export's wordmark, navigation, footer, intro and chapter rail. Public links use the existing Next routes and information pages. The Arrival retains the original image grade, crop, foreground mask, split type, camera motion and scroll behavior. Original content and service integrations continue after the first chapter. The portal and office retain their own existing chrome. Day-to-day workflows continue to use Spring Boot.
+
+The final production build passed TypeScript and generated all fifteen static pages. All 26 public, explorer, service and accessibility browser checks passed. A separate live browser walkthrough against the compiled frontend passed on a disposable Spring Boot and PostgreSQL instance with zero skips. It exercised office verification, rental publication, maintenance and sandbox receipts. Additional browser checks covered six widths from 360 to 1920 pixels, a mobile menu accessibility audit, reduced motion and the public page curtain.
+
+The development hero response matches the Figma JPEG byte for byte. The production route returns HTTP 404, the page uses the existing residences derivative, and production server traces exclude the private file. Public deployment of the original hero still requires society approval. Later chapter redesigns, the WebGL explorer and portal redesign are pending. Device testing with a screen reader remains open.
+
 ## Estate explorer
 
 The estate explorer uses all twelve building positions, internal and surrounding roads, both gates, the mosque, the field and vegetation zones traced from the photographed signboard. The model renders from shared building geometry. The plan and ground views use the same source coordinates. Keyboard controls, a mobile plan view and a fixed architectural floor plan remain available when the rental service is offline.

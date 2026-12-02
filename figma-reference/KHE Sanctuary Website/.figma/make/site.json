@@ -1,0 +1,11 @@
+{
+  "description": "Explore Kallyanpur Housing Estate, discover community events and notices, find available homes, and access resident services through one welcoming digital destination.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "title": "KHE \u2014 Kallyanpur Housing Estate"
+}

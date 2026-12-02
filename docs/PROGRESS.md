@@ -90,3 +90,36 @@ The homepage opens with a sky-to-field camera move through the original estate p
 The homepage and explorer share the corrected map. Each building retains its traced centre and dimensions and faces the centre of the playground. Both maps label the society office. Selecting the pin opens B-06 Flat 01 on the first floor, right of the right staircase. The ground-view camera frames the selected façade from the playground side.
 
 The production frontend build and all 24 map, public-site, services and accessibility checks passed. Coverage includes the field-facing position of every one of the 240 apartment windows, all 60 floor plans, mouse-wheel motion, reduced motion and office navigation from both maps. Desktop and phone screenshots were reviewed. The local preview runs at http://127.0.0.1:3210.
+
+
+## Cinematic redesign, restored building angles and local demo, 1 December 2026
+
+The front correction in this milestone supersedes the earlier playground-centre orientation. The twelve building footprints, angles, roads and landmarks follow the first map. Both staircase entrances and the flats face the opposite side of each original building. The regression checks cover all 240 flats and 60 floors, including the first-floor society office at B-06 Flat 01, to the right of the right staircase.
+
+The homepage pairs the uploaded KHE logo and supplied photography with a scroll transition into the architectural model. Visitors can also switch between photograph and model with the keyboard or with reduced motion enabled. The gallery, listings, notices and resident and office workspaces use the updated design. Rental cards show the floor and portion and link to the corresponding map view.
+
+The [local preview](http://127.0.0.1:3212) runs with a disposable PostgreSQL database. The [portal](http://127.0.0.1:3212/portal) offers resident and office demo access. Three published sample rentals include one with its flat number withheld. Sample events, a notice with a downloadable PDF, gallery content, applications, maintenance requests, invoices and receipts exercise the normal application workflows. Payments use the society's requested simulator. README.md documents how to restart the preview.
+
+All 25 Chromium regression and automated accessibility checks passed on the compiled frontend. The responsive review covered eleven routes and all nine resident and ten office sections at 360, 390, 768, 1024, 1440 and 1920 pixels. It found no horizontal overflow, broken loaded images or unexpected browser errors in those checks. A fresh preview database served the sample notice PDF and all three expected public vacancies.
+
+The final Maven verification passed all 26 tests with zero skips, including the encrypted database restore and the signed-in registration, approval, rental, maintenance and simulated payment walkthrough against the compiled website.
+
+Public launch still requires society approval for media, operating policies, official contacts and hosting. Manual assistive-technology testing and production-device performance measurements remain open.
+
+## Figma integration assessment, 2 December 2026
+
+The pre-integration source checkpoint is under `.local/checkpoints/pre-figma-2026-12-02-fe34dfb/`. Git verified the complete history of `main` in `main.bundle`. The companion `working-files.zip` passed archive integrity and byte-for-byte checks for 218 files, including the preceding progress edits, the untracked Figma export and the private asset collection and archive. This is a local source recovery point. A live PostgreSQL backup is outside its scope.
+
+Source inspection identified nine reusable homepage chapters, a CSS/SVG miniature and a separate Three.js explorer. The export's hash routing, Vite asset paths, remote font import, sample vacancies, sign-in and simulated payment actions need adaptation. The existing Next routes, Spring session and CSRF client, publication filters, sandbox ledger and traced map provide the integration boundaries.
+
+Thumbnail comparisons matched all eleven current public photographs to Figma images. The Figma hero `bld-01.jpg` matches the source-only building photograph beginning `115877434_` in the asset manifest. Its public derivative and any additional identifiable community or child photos need publication review. The conceptual city photograph and unverified timeline entries also need editorial review.
+
+Recommended order after implementation approval:
+
+1. Capture private reference frames and motion at desktop and mobile sizes. Map assets, routes and operational fields once.
+2. Port scoped design tokens, self-hosted type, public navigation and the Arrival chapter. Compare crops, line breaks, responsive layout and motion before expanding the design.
+3. Port the remaining story chapters and public page layouts. Bind publications, galleries, heritage and vacancies to existing data. Drive the homepage miniature from the current traced map.
+4. Adapt the optional WebGL explorer to the same geometry and selection model. Check all twelve buildings, sixty floors and 240 units, B-06/01 office exclusions, withheld vacancy details and the 2D fallback.
+5. Reskin resident and office workflows incrementally around their existing handlers. Verify permissions, MFA, recovery, billing and downloads against disposable data. Run the full frontend and backend regression suites before release.
+
+This assessment used source, archive and image comparisons. The preceding milestone contains the latest recorded application test results. Fresh browser comparisons, integration builds, accessibility checks and production-device measurements remain pending.

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { DemoBanner } from "../DemoPreview";
 import { LogoMark, Wordmark } from "./Brand";
+import {CHAPTERS} from "./ChapterRail";
 import { cx } from "./classes";
 import map from "../../public/estate-map.json";
 
@@ -96,10 +97,10 @@ export function PublicNav() {
     };
   }, [open]);
 
-  const dark = theme === "dark" && (path === "/" || scrolled);
+  const dark = theme === "dark";
   return (
     <div className="sanctuary">
-      {path !== "/" && <div aria-hidden className="h-20 md:h-24" />}
+      {path === "/explore" && <div aria-hidden className="h-20 md:h-24" />}
       <header
         className={cx(
           "fixed inset-x-0 top-0 z-[60] transition-[transform,background-color,border-color,color] duration-700 ease-[var(--ease-sanctuary)]",
@@ -198,8 +199,8 @@ function MobileMenu({
 }) {
   const links = [
     ...PRIMARY_LINKS,
-    { to: "/community#events", label: "Events" },
-    { to: "/information", label: "Contact & Office" },
+    { to: "/events", label: "Events" },
+    { to: "/contact", label: "Contact & Office" },
   ];
   return (
     <dialog
@@ -259,6 +260,11 @@ function MobileMenu({
             </li>
           ))}
         </ul>
+        {path==="/" && <label className="mt-4 flex items-center gap-4 text-sm">Jump to chapter
+          <select defaultValue="" className="min-w-0 rounded-sm bg-forest-900 p-2 text-ivory" onChange={event=>{
+            const id=event.target.value
+            if(id){close();requestAnimationFrame(()=>{window.location.hash=id})}
+          }}><option value="">Choose a chapter</option>{CHAPTERS.map((chapter,i)=><option key={chapter} value={"ch-"+String(i+1).padStart(2,"0")}>{String(i+1).padStart(2,"0")} · {chapter}</option>)}</select></label>}
         <Link
           href="/portal"
           onClick={close}
@@ -307,14 +313,14 @@ export function PublicFooter() {
         ["Explore the Living Map", "/explore"],
         ["About KHE", "/about"],
         ["Find a Home", "/find-a-home"],
-        ["Contact & Office", "/information"],
+        ["Contact & Office", "/contact"],
       ],
     },
     {
       title: "Life here",
       links: [
         ["Community", "/community"],
-        ["Events", "/community#events"],
+        ["Events", "/events"],
         ["Memories", "/memories"],
         ["Notice board", "/notices"],
       ],
@@ -329,9 +335,9 @@ export function PublicFooter() {
     {
       title: "Information",
       links: [
-        ["Privacy policy", "/information#privacy"],
-        ["Terms of use", "/information#terms"],
-        ["Accessibility", "/information#accessibility"],
+        ["Privacy policy", "/privacy"],
+        ["Terms of use", "/terms"],
+        ["Accessibility", "/accessibility"],
       ],
     },
   ];

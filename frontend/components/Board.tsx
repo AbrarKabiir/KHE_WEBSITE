@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { CalendarDays, Newspaper } from "lucide-react";
 import { Post, useResource, dateLabel, change, titles } from "../lib/api";
@@ -7,9 +8,11 @@ import { ServiceState, Field } from "./Common";
 export default function Board({
   type,
   resident = false,
+  featured = false,
 }: {
   type: "notices" | "events";
   resident?: boolean;
+  featured?: boolean;
 }) {
   const store = useResource<Post[]>((resident ? "/resident" : "") + "/" + type);
   const [query, setQuery] = useState("");
@@ -36,6 +39,7 @@ export default function Board({
   const rows = type === "events" && calendar ? matches.filter(p =>
     overlaps(p, day || month + "-01", day || month + "-31")).sort((a, b) =>
       Date.parse(a.startsAt!) - Date.parse(b.startsAt!)) : matches;
+  const feature=featured && !query && !category && scope==="all" ? matches.find(p=>p.endsAt&&Date.parse(p.endsAt)>=Date.now()) ?? matches[0] : undefined;
   async function respond(p: Post) {
     setBusy(true);
     try {
@@ -47,6 +51,9 @@ export default function Board({
   }
   return (
     <div>
+      {!resident && type==="notices" && !query && !category && <div className="pinned-posts">{store.data?.filter(p=>p.pinned).slice(0,2).map(p=><Link key={p.id} href={`/notices/${p.id}`}><span>Pinned · {p.category}</span><strong>{p.title}</strong><small>{dateLabel(p.publishAt)}</small></Link>)}</div>}
+      {feature && <div className="event-feature"><Link href={`/events/${feature.id}`}><img src="/photos/estate-green.jpg" alt="The central field at KHE"/><div><span>{feature.category} · {dateLabel(feature.startsAt || feature.publishAt)}</span><h2>{feature.title}</h2></div></Link>
+      <EventCalendar events={matches} month={month} day={day} onMonth={value=>{setMonth(value);setDay("");setCalendar(true)}} onDay={value=>{setDay(value);setCalendar(true)}}/></div>}
       <div className="filters">
         <Field label={type === "notices" ? "Search notices" : "Search events"}>
           <input
@@ -80,7 +87,7 @@ export default function Board({
       {type === "events" && <>
         <button className="secondary" type="button" aria-pressed={calendar}
           onClick={() => setCalendar(!calendar)}>{calendar ? "Show event list" : "Show calendar"}</button>
-        {calendar && <EventCalendar events={matches} month={month} day={day} onMonth={value => {
+        {calendar && !feature && <EventCalendar events={matches} month={month} day={day} onMonth={value => {
           setMonth(value); setDay("");
         }} onDay={setDay} />}
       </>}
@@ -99,7 +106,7 @@ export default function Board({
                   {p.category} ·{" "}
                   {dateLabel(p.startsAt || p.publishAt, !!p.startsAt)}
                 </small>
-                <h2>{p.title}</h2>
+                <h2>{resident?p.title:<Link href={`/${type}/${p.id}`}>{p.title}</Link>}</h2>
                 <p>{p.description}</p>
                 {p.startsAt && p.endsAt && (
                   <p className="meta">

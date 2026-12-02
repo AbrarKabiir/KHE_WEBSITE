@@ -1,3 +1,5 @@
+import { resolve } from "node:path";
+import estate from "../public/estate-map.json";
 import { expect, test } from "@playwright/test";
 
 test("Arrival responds to pointer and scroll and becomes static when motion is reduced", async ({ page }) => {
@@ -19,29 +21,29 @@ test("Arrival responds to pointer and scroll and becomes static when motion is r
 test("the office pin opens the first-floor office from both maps", async ({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto("/");
-  await page.locator(".khe-estate-preview").scrollIntoViewIfNeeded();
-  const office = page.getByRole("button",{name:/Society office\s*B-06 · Flat 01/i});
+  await page.locator("#ch-03").scrollIntoViewIfNeeded();
+  const office = page.getByRole("link",{name:/Society office · B-06 · Flat 01/i});
   await office.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/building=B-06&floor=1&flat=01/);
   await expect(page.locator(".khe-flat-detail")).toContainText("Society office");
   await page.getByRole("combobox",{name:"Building",exact:true}).selectOption("B-07");
-  await office.click();
+  await page.getByRole("button",{name:/Society office\s*B-06 · Flat 01/i}).click();
   await expect(page.locator(".khe-flat-detail")).toContainText("B-06, first floor");
 });
-import { resolve } from "node:path";
+
 
 test("the photograph and model switch works with keyboard and reduced motion", async ({page}) => {
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto("/");
-  const map = page.locator(".living-map");
-  const photo = map.getByRole("button", {name:"Photograph", exact:true});
+  const map = page.locator("#ch-03");
+  const photo = map.getByRole("button", {name:/Photograph$/});
   await photo.focus();
   await page.keyboard.press("Enter");
   await expect(photo).toHaveAttribute("aria-pressed","true");
   await expect(map.locator(".map-photo")).toHaveCSS("opacity","1");
-  await expect(map.locator(".model-layer")).toHaveAttribute("inert","");
-  await page.keyboard.press("Tab");
+  await expect(map.locator(".lm-stage")).toHaveAttribute("inert","");
+  await map.getByRole("button",{name:/Explorer$/}).focus();
   await page.keyboard.press("Enter");
   await expect(map.locator(".map-photo")).toHaveCSS("opacity","0");
   await expect(map.getByRole("button",{name:"Inspect B-12"})).toBeVisible();
@@ -80,7 +82,7 @@ test("Arrival uses a loaded estate photograph and links to the next chapter", as
   await scroll.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#around-the-estate$/);
-  await expect(page.locator("#around-the-estate h2")).toBeInViewport();
+  await expect(page.getByRole("heading",{name:"a quieter world awaits."})).toBeInViewport();
 });
 
 test("mobile menu contains focus and Escape returns to the trigger", async ({ page }) => {
@@ -163,3 +165,60 @@ test("mobile navigation reaches the complete photo collection without horizontal
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(360);
 });
+
+test("the CSS miniature preserves twelve traced footprints, the five-floor elevation and office selection",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/#ch-03");
+  const map=page.locator("#ch-03");
+  const scale=await map.locator(".lm-board").evaluate(el=>el.clientWidth/1000);
+  for(const b of estate.buildings){
+    const roof=map.getByRole("button",{name:"Inspect "+b.id,exact:true});
+    const geometry=await roof.evaluate(el=>{
+      const style=getComputedStyle(el.closest(".lm-box")!);
+      return [style.left,style.top,style.width,style.height,style.rotate].map(parseFloat);
+    });
+    const expected=[(b.x-b.width/2)*scale,(b.y-b.height/2)*scale,b.width*scale,b.height*scale,b.rotation];
+    geometry.forEach((n,i)=>expect(Math.abs(n-expected[i])).toBeLessThan(.6));
+    await map.getByRole("group",{name:"Choose a building"}).getByRole("button",{name:b.id.slice(2),exact:true}).click();
+    await expect(map.getByRole("link",{name:"Enter the 3D explorer"})).toHaveAttribute("href","/explore?building="+b.id);
+    await expect(map.getByRole("link",{name:/Society office/})).toHaveCount(b.id==="B-06"?1:0);
+  }
+  const labels=await map.getByRole("img",{name:/Front elevation/}).locator("text").allTextContents();
+  for(let floor=1;floor<=5;floor++){
+    expect(labels.slice((floor-1)*4,floor*4)).toEqual([10+floor*2,9+floor*2,floor*2,floor*2-1].map(n=>String(n).padStart(2,"0")));
+  }
+});
+
+test("scroll and chapter navigation reach the map stages and gallery on desktop and mobile",async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto("/");
+  const rail=page.getByRole("navigation",{name:"Chapters"});
+  await expect(rail.getByRole("link")).toHaveCount(9);
+  const map=page.locator("#ch-03");
+  for(const [idx,progress] of [0,.3,.52,.79,.96].entries()){
+    await map.evaluate((el,p)=>window.scrollTo({top:scrollY+el.getBoundingClientRect().top+p*(el.getBoundingClientRect().height-innerHeight),behavior:"instant"}),progress);
+    await expect(map).toHaveAttribute("data-stage",String(idx));
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/");
+  await page.getByRole("button",{name:"Open navigation"}).click();
+  await page.getByLabel("Jump to chapter").selectOption("ch-07");
+  await expect(page).toHaveURL(/#ch-07$/);
+  await expect(page.locator("#ch-07 h2")).toBeInViewport();
+  await expect(page.locator("#ch-07 .memory-track")).toHaveCSS("transform","none");
+});
+for(const type of ["events","notices"]){
+  test(type+" details follow publication changes",async({page})=>{
+    let published=true;
+    await page.route("**/api/"+type,r=>r.fulfill({json:published?[{id:91,title:"Published item",description:"From the society office.",category:"Community",publishAt:"2026-12-01T12:00:00Z",hasPdf:type==="notices"}]:[]}));
+    await page.goto("/"+type+"/91");
+    await expect(page.getByRole("heading",{level:1})).toHaveAccessibleName("Published item");
+    await expect(page.getByText("From the society office.")).toBeVisible();
+    if(type==="notices")await expect(page.getByRole("link",{name:"Download notice PDF"})).toHaveAttribute("href","/api/notices/91/pdf");
+    published=false;
+    await page.reload();
+    await expect(page.getByText("This publication is unavailable.")).toBeVisible();
+    await expect(page.getByRole("link",{name:"Download notice PDF"})).toHaveCount(0);
+  });
+}

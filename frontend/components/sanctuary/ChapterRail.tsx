@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { cx } from "./classes";
 const pad2 = (n: number) => String(n).padStart(2, "0");
-const CHAPTERS = [
+export const CHAPTERS = [
   "The Arrival",
   "Beyond the Noise",
   "A World of Its Own",
@@ -41,7 +41,7 @@ export default function ChapterRail() {
     <div className="sanctuary">
       <nav
         aria-label="Chapters"
-        className="fixed top-1/2 right-2 z-40 hidden -translate-y-1/2 text-ivory mix-blend-difference xl:block"
+        className="fixed top-1/2 right-2 z-40 hidden -translate-y-1/2 text-ivory mix-blend-difference lg:block"
       >
         <ol className="flex flex-col items-end gap-2">
           {CHAPTERS.map((c, i) => (

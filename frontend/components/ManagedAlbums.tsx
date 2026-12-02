@@ -6,7 +6,7 @@ import { change, useResource } from "../lib/api";
 import { Field, ServiceState } from "./Common";
 
 type Photo = { id: number; caption: string; consent: boolean; published: boolean };
-type Album = { id: number; title: string; published: boolean; photos: Photo[] };
+export type Album = { id: number; title: string; published: boolean; photos: Photo[] };
 const admin = "/admin/gallery";
 const media = (id: number, office = false) => "/api/" + (office ? "admin/" : "") + "gallery/photos/" + id;
 

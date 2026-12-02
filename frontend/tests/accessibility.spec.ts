@@ -19,7 +19,7 @@ async function violations(page: Page) {
   });
 }
 
-for (const route of ["/","/about","/explore","/memories","/community","/notices","/find-a-home","/information","/portal","/admin"]) {
+for (const route of ["/","/about","/explore","/memories","/community","/notices","/find-a-home","/events","/privacy","/terms","/accessibility","/contact","/information","/portal","/admin"]) {
   test("accessible content and controls on " + route, async ({page}) => {
     await page.goto(route);
     await expect(page.getByRole("main")).toBeVisible();

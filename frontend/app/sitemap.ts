@@ -12,5 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/notices",
     "/find-a-home",
     "/information",
+    "/events",
+    "/contact",
+    "/privacy",
+    "/terms",
+    "/accessibility",
   ].map((path) => ({ url: new URL(path, origin).href }));
 }

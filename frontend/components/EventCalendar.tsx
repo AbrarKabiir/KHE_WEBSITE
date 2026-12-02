@@ -24,9 +24,9 @@ export function EventCalendar({events, month, day, onMonth, onDay}: {
         const count = events.filter(event => overlaps(event, key, key)).length;
         return <button type="button" key={key} style={index === 0 ? {gridColumnStart: firstWeekday + 1} : undefined}
           className={count ? "has-events" : ""} aria-pressed={day === key}
-          aria-label={key + ", " + count + (count === 1 ? " event" : " events")}
+          aria-label={(index + 1) + (count ? " " + count : "") + ", " + key + ", " + count + (count === 1 ? " event" : " events")}
           onClick={() => onDay(day === key ? "" : key)}>
-          {index + 1}{count > 0 && <span aria-hidden="true">{count}</span>}
+          {index + 1}{" "}{count > 0 && <span aria-hidden="true">{count}</span>}
         </button>;
       })}
     </div>

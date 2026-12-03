@@ -894,7 +894,7 @@ function Connected() {
         </div>
         <div className="hidden lg:col-span-4 lg:col-start-9 lg:block">
           <div className="sticky top-28">
-            <div className="relative mx-auto w-[320px] rounded-[44px] border border-forest-900/15 bg-forest-950 p-3 shadow-[var(--shadow-e3)]">
+            <div className="relative mx-auto w-full max-w-[320px] rounded-[44px] border border-forest-900/15 bg-forest-950 p-3 shadow-[var(--shadow-e3)]">
               <div className="h-[600px] overflow-hidden rounded-[34px] bg-ivory text-ink">
                 <div className="flex items-center justify-between px-6 pt-4 pb-2 text-[11px] font-medium">
                   <span className="num">9:41</span>

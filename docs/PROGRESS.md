@@ -1,5 +1,19 @@
 # KHE implementation progress
 
+## Phase 3 public website, 3 December 2026
+
+Chapters 02 through 09 now follow the Figma export alongside Arrival. Chapter navigation, the photographic gateway, the five-stage CSS/SVG Living Map, the timeline, the horizontal gallery and the public services preview run in the existing Next application. The miniature follows the traced estate footprints and rotations. Spring supplies notices, events, vacancies, verified heritage and published society photographs to the public pages.
+
+The production build and TypeScript check passed. All 35 Playwright regressions passed, covering keyboard and reduced-motion use, all 12 building footprints, 60 floors, 240 numbered units, the B-06/01 office and withheld vacancy details. All 26 Maven tests passed with zero skips, including the live resident and office workflow, authentication, billing, publication controls and an encrypted backup restore using disposable PostgreSQL. The five public API collections returned HTTP 200 and the published notice PDF returned application/pdf. The development-only hero returned 404 in production. Production file traces contain no private reference or archive paths.
+
+The private comparison folder `.local/public-review/` contains 44 Figma and 44 implementation captures, with desktop (1440 by 900) and phone (390 by 844) comparison sheets. Captures of 11 primary routes had no page errors, broken images or horizontal overflow. Thirty-three more checks covered those routes at 320, 768 and 1024 pixels. The services preview initially overflowed its column at 1024 pixels. Its width now adapts and a browser regression covers that breakpoint. Automated WCAG A/AA scans and eight additional detail and system page audits found no violations in the tested states.
+
+Headless Chromium recorded 120 frame intervals per device and chapter for the gateway, miniature and gallery. All six medians were 16.7 ms. The desktop miniature had a 33.4 ms 95th percentile after grouping the SVG tree layers. The other five samples were at or below 16.8 ms. Physical-device GPU timing and screen-reader review remain open.
+
+Production uses existing photographic derivatives and published albums. The original Arrival photograph remains local-development-only. Approved estate photographs stand in for unapproved portraits and archive images, and the city backdrop uses CSS. Additional original photography and private comparison captures require publication approval. The office handles public enquiries in person. The independent WebGL explorer remains Phase 4.
+
+Commit `4cf5940` contains the public implementation and reference material. The private `.local/checkpoints/phase3-public/undo-public.patch` passed `git apply --check` and restores the Phase 2 frontend and asset manifest from `c0653d4` while preserving the imported reference files. The verification checkpoint is local.
+
 ## Figma visual baseline and Arrival, 2 December 2026
 
 The private baseline in `.local/arrival-review/reference/` contains 25 screenshots from the locked export at 1440 by 900 and 390 by 844. The capture used the same Latin font families served locally for a repeatable comparison. Desktop and phone captures include the nine chapters, intro, scrolled Arrival and footer. The phone set includes the open menu. Reference and implementation comparisons are in `.local/arrival-review/` outside the public build.

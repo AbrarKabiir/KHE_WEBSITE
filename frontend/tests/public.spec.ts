@@ -190,6 +190,9 @@ test("the CSS miniature preserves twelve traced footprints, the five-floor eleva
 });
 
 test("scroll and chapter navigation reach the map stages and gallery on desktop and mobile",async({page})=>{
+  await page.setViewportSize({width:1024,height:840});
+  await page.goto("/");
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBe(1024);
   await page.setViewportSize({width:1440,height:900});
   await page.goto("/");
   const rail=page.getByRole("navigation",{name:"Chapters"});

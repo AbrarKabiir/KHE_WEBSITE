@@ -183,6 +183,7 @@ test("the CSS miniature preserves twelve traced footprints, the five-floor eleva
     await expect(map.getByRole("link",{name:"Enter the 3D explorer"})).toHaveAttribute("href","/explore?building="+b.id);
     await expect(map.getByRole("link",{name:/Society office/})).toHaveCount(b.id==="B-06"?1:0);
   }
+  await map.getByRole("button",{name:/Outline$/}).click();
   const labels=await map.getByRole("img",{name:/Front elevation/}).locator("text").allTextContents();
   for(let floor=1;floor<=5;floor++){
     expect(labels.slice((floor-1)*4,floor*4)).toEqual([10+floor*2,9+floor*2,floor*2,floor*2-1].map(n=>String(n).padStart(2,"0")));

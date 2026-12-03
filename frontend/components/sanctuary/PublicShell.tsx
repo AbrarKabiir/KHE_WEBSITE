@@ -100,7 +100,7 @@ export function PublicNav() {
   const dark = theme === "dark";
   return (
     <div className="sanctuary">
-      {path === "/explore" && <div aria-hidden className="h-20 md:h-24" />}
+      
       <header
         className={cx(
           "fixed inset-x-0 top-0 z-[60] transition-[transform,background-color,border-color,color] duration-700 ease-[var(--ease-sanctuary)]",

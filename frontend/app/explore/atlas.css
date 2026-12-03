@@ -1,0 +1,498 @@
+﻿.atlas {
+  --serif: var(--font-display, "Instrument Serif"), Georgia, serif;
+  --atlas-panel: #172c22;
+  --atlas-cream: #f5f2e9;
+  --atlas-gold: #dcc18c;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  background: #f5f2e9;
+}
+.atlas .khe-explore-frame {
+  height: max(700px, 100svh);
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: #e1e5d9;
+  isolation: isolate;
+  color: #152c21;
+}
+.atlas[data-evening="true"] .khe-explore-frame {
+  background: #253244;
+  color: #f5f2e9;
+}
+.atlas .khe-map-stage,
+.estate-webgl,
+.estate-chips {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.atlas .khe-map-stage {
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+}
+.atlas .khe-map-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  background: #e0e6d8;
+}
+.estate-webgl canvas {
+  touch-action: none;
+  display: block;
+}
+.estate-chips {
+  pointer-events: none;
+  overflow: hidden;
+}
+.atlas .chip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  border: 0;
+  border-radius: 3px;
+  padding: 4px 6px;
+  font: 500 10px/1.15 var(--font-mono, monospace);
+  letter-spacing: 0.065em;
+  background: #25382e;
+  color: white;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px #15221c30;
+}
+.atlas button.chip {
+  pointer-events: auto;
+}
+.atlas .chip.office {
+  background: #87452d;
+}
+.atlas .chip.flat {
+  background: #f5f2e9;
+  color: #112a20;
+}
+.atlas .chip.place {
+  background: #e0cf9b;
+  color: #1d3526;
+}
+.atlas [data-listed="true"]::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #dcba7d;
+  margin-left: 3px;
+  vertical-align: top;
+}
+.estate-heading,
+.estate-directory,
+.estate-summary,
+.estate-mobile-select,
+.estate-dock,
+.atlas .khe-viewpoint {
+  position: absolute;
+  z-index: 2;
+}
+.estate-heading {
+  top: clamp(84px, 12vh, 115px);
+  left: clamp(16px, 2.8vw, 48px);
+  pointer-events: none;
+}
+.estate-heading nav {
+  pointer-events: auto;
+  margin-top: 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 500 0.75rem var(--font-mono, monospace);
+}
+.estate-heading nav button,
+.atlas .estate-panel-head button {
+  background: #1a3025;
+  color: #fff;
+  border: 0;
+  border-radius: 3px;
+  padding: 0.34rem 0.55rem;
+}
+.estate-heading h1 {
+  font: 400 clamp(2.4rem, 3.4vw, 3.4rem)/1 var(--serif);
+  margin: 0.35rem 0;
+  color: inherit;
+}
+.atlas .khe-eyebrow {
+  font: 500 0.67rem/1.35 var(--font-mono, monospace);
+  letter-spacing: 0.15em;
+  color: inherit;
+  text-transform: uppercase;
+}
+.estate-directory {
+  left: clamp(16px, 2.8vw, 48px);
+  top: clamp(216px, 26vh, 250px);
+  width: min(20vw, 300px);
+  display: grid;
+  gap: 0.65rem;
+}
+.estate-panel,
+.estate-dock,
+.estate-mobile-select,
+.atlas .khe-viewpoint {
+  background: var(--atlas-panel);
+  color: var(--atlas-cream);
+  border: 1px solid #ffffff26;
+  box-shadow: 0 8px 22px #0a1c1426;
+  border-radius: 8px;
+}
+.estate-panel {
+  padding: 1.1rem;
+}
+.estate-panel .khe-eyebrow {
+  color: #b7c9b4;
+}
+.estate-search {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  padding: 0.65rem;
+}
+.estate-search label {
+  flex: 1;
+  min-width: 0;
+}
+.estate-search input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.81rem;
+  padding: 0.7rem;
+  background: #263b30;
+  border: 1px solid #708171;
+  border-radius: 3px;
+  color: white;
+}
+.estate-search input::placeholder {
+  color: #c9d4c9;
+}
+.estate-search button,
+.estate-legend button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.estate-buildings > div {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.24rem;
+  margin-top: 0.58rem;
+}
+.atlas .estate-buildings button {
+  padding: 0.65rem 0;
+  border: 0;
+  border-radius: 3px;
+  background: #304338;
+  color: white;
+  font: 500 0.78rem var(--font-mono, monospace);
+}
+.atlas .estate-buildings button[aria-pressed="true"] {
+  background: var(--atlas-gold);
+  color: #12291d;
+}
+.estate-legend {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+}
+.estate-legend button {
+  text-align: start;
+  padding: 0;
+}
+.estate-legend i {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.4rem;
+  background: #c5a46d;
+}
+.estate-legend button i {
+  border-radius: 50%;
+  background: #d48461;
+}
+.estate-legend span:last-child i {
+  background: #75a880;
+}
+.estate-summary {
+  right: clamp(16px, 2.8vw, 48px);
+  top: clamp(84px, 12vh, 115px);
+  width: min(25vw, 360px);
+  max-height: calc(100% - 235px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.estate-summary h2 {
+  font: 400 clamp(1.7rem, 2.3vw, 2.3rem)/1.06 var(--serif);
+  margin: 0.4rem 0 1rem;
+}
+.estate-summary dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #47574b;
+  margin: 0.8rem 0 1rem;
+  padding: 0;
+}
+.estate-summary dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 0.7rem;
+  background: #10241a;
+}
+.estate-summary dt {
+  font-size: 0.71rem;
+  color: #d1d9ce;
+}
+.estate-summary dd {
+  font: 400 1.75rem var(--serif);
+  margin: 0;
+}
+.estate-summary > p:last-child {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #d1d9ce;
+}
+.estate-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.atlas .estate-panel-head button {
+  border: 1px solid #647664;
+}
+.atlas .estate-summary .khe-inspection {
+  background: transparent;
+  border: 0;
+  color: var(--atlas-cream);
+  padding: 0;
+  margin: 0;
+  --ink: #f5f2e9;
+  --muted: #d8e0d4;
+  --rule: #607264;
+}
+.estate-summary .khe-inspection-title .khe-eyebrow {
+  display: none;
+}
+.atlas .estate-summary .khe-inspection-title {
+  align-items: center;
+}
+.atlas .estate-summary .khe-inspection-title p {
+  font-size: 0.72rem;
+}
+.estate-summary .khe-inspection-title h2 {
+  margin: 0.5rem 0;
+}
+.atlas .estate-summary .khe-front-plan {
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+.estate-summary .khe-flat,
+.estate-summary .khe-staircase,
+.estate-summary .khe-flat-detail,
+.estate-summary .khe-rental-detail,
+.estate-summary select {
+  color: #203629;
+}
+.atlas .estate-summary .khe-flat-detail {
+  color: #f5f2e9;
+  background: #344b39;
+}
+.estate-summary .khe-rental-detail {
+  background: #f1efe5;
+  padding: 0.8rem;
+  border-radius: 4px;
+}
+.atlas .estate-summary .khe-rental-detail a {
+  color: #23452d;
+}
+.estate-mobile-select {
+  bottom: 95px;
+  left: clamp(16px, 2.8vw, 48px);
+  padding: 0.5rem 0.65rem;
+  font-size: 0.8rem;
+}
+.estate-mobile-select select,
+.atlas .khe-viewpoint select {
+  color: #172c22;
+}
+.estate-dock {
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem;
+  gap: 0.5rem;
+  max-width: 98%;
+}
+.estate-dock > div {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+.estate-dock > div + div {
+  border-left: 1px solid #66766a;
+  padding-left: 0.5rem;
+}
+.atlas .estate-dock button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.6rem 0.7rem;
+  min-height: 36px;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: #f5f2e9;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.atlas .estate-dock button[aria-pressed="true"] {
+  background: #f5f2e9;
+  color: #192d22;
+}
+.estate-camera svg {
+  width: 16px;
+  height: 16px;
+}
+.atlas .khe-viewpoint {
+  left: clamp(16px, 2.8vw, 48px);
+  top: auto;
+  bottom: 150px;
+  padding: 0.5rem;
+  font-size: 0.8rem;
+}
+.atlas :is(button, a, input, select):focus-visible {
+  outline: 3px solid #a87921;
+  outline-offset: 2px;
+}
+.atlas .khe-map-caption {
+  padding: 0.65rem clamp(16px, 2.8vw, 48px);
+}
+.estate-default-floor,
+.atlas > .khe-source-credit,
+.atlas > p[role="status"] {
+  margin: 1.25rem auto;
+  max-width: 950px;
+  padding: 0 1rem;
+}
+@media (max-width: 1000px) {
+  .estate-directory {
+    display: none;
+  }
+  .estate-summary {
+    width: min(32vw, 300px);
+  }
+  .estate-dock {
+    gap: 0.2rem;
+  }
+  .atlas .estate-dock button {
+    padding: 0.45rem;
+  }
+  .estate-mobile-select {
+    bottom: 80px;
+  }
+}
+@media (max-width: 700px) {
+  .atlas .khe-explore-frame {
+    height: auto;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 76px;
+  }
+  .atlas .khe-map-stage {
+    position: relative;
+    height: min(58svh, 530px);
+    min-height: 310px;
+    order: 1;
+  }
+  .estate-heading {
+    position: relative;
+    top: auto;
+    left: auto;
+    padding: 0.5rem 1rem;
+    order: 0;
+  }
+  .estate-heading nav {
+    margin: 0.25rem 0;
+  }
+  .estate-heading h1 {
+    font-size: 2.15rem;
+  }
+  .estate-mobile-select {
+    position: static;
+    align-self: flex-start;
+    margin: 0.55rem 1rem;
+    order: 3;
+  }
+  .estate-summary {
+    position: static;
+    order: 5;
+    width: auto;
+    max-height: none;
+    margin: 0.5rem 1rem 1rem;
+  }
+  .estate-dock {
+    position: static;
+    transform: none;
+    flex-wrap: wrap;
+    order: 2;
+    align-self: center;
+    max-width: 100%;
+    width: 100%;
+    border-radius: 0;
+    gap: 0.25rem;
+    padding: 0.3rem;
+  }
+  .atlas .estate-dock button {
+    font-size: 0.72rem;
+    padding: 0.35rem 0.5rem;
+  }
+  .estate-dock > div + div {
+    border: 0;
+    padding-left: 0;
+  }
+  .atlas .khe-viewpoint {
+    position: static;
+    order: 4;
+    align-self: flex-start;
+    margin: 0 1rem;
+  }
+  .atlas .khe-map-caption {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .atlas .estate-summary .khe-front-plan {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .estate-summary dl {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .estate-summary dl > div {
+    padding: 0.4rem;
+  }
+  .estate-summary dt {
+    font-size: 0.63rem;
+  }
+}
+@media (max-width: 390px) {
+  .atlas .estate-summary .khe-front-plan {
+    grid-template-columns: 1fr;
+  }
+  .estate-summary dl {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

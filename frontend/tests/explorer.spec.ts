@@ -49,7 +49,7 @@ test("all twelve shells follow the drawing, with both staircases and every flat 
   }
 });
 
-test("the live inventory renders all 240 windows in front elevation and opens the office from 3D", async ({
+test("the schematic fallback renders all 240 live windows and opens the office from its ground view", async ({
   page,
   baseURL,
 }) => {
@@ -68,7 +68,15 @@ test("the live inventory renders all 240 windows in front elevation and opens th
   );
   await page.route("**/api/units", (r) => r.fulfill({ json: inventory }));
   await page.route("**/api/vacancies", (r) => r.fulfill({ json: [] }));
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(this: HTMLCanvasElement, ...args: any[]) {
+      if (args[0] === "webgl2") return null;
+      return Reflect.apply(original, this, args);
+    } as typeof original;
+  });
   await page.goto(site(baseURL) + "/explore");
+  await expect(page.getByRole("button",{name:"Retry WebGL"})).toBeVisible();
   await page.getByRole("button",{name:"Ground",exact:true}).click();
   for (let b = 1; b <= 12; b++) {
     const building = "B-" + flat(b);

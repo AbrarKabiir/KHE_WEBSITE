@@ -56,7 +56,9 @@ export const LM_STAGES = [
 ];
 
 const STYLE = `
-.lm-stage{perspective:1900px;perspective-origin:50% 38%}
+#ch-03 .map-photo{content-visibility:var(--photoContent,visible)}
+.lm-outline{content-visibility:var(--outlineContent,hidden)}
+.lm-stage{content-visibility:var(--modelContent,hidden);perspective:1900px;perspective-origin:50% 38%}
 .lm-board{position:relative;transform-style:preserve-3d;width:var(--bw);height:calc(var(--u)*600);
   transform:translate3d(0,calc(var(--tilt)*6vh),0) rotateX(calc(var(--tilt)*54deg + var(--my)*-5deg*var(--live))) rotateZ(calc(var(--tilt)*-20deg + var(--mx)*9deg*var(--live))) scale(calc(1 + var(--tilt)*.1));will-change:transform}
 .lm-box{position:absolute;transform-style:preserve-3d;transform:scale3d(1,1,var(--rise3))}
@@ -330,6 +332,10 @@ export default function LivingMap() {
   const paint = (raw: number) => {
     const p = manual ?? (reduced ? 1 : raw);
     const s = root.current!.style;
+    // Skip layout and rasterization of each full-viewport layer outside its crossfade.
+    s.setProperty("--photoContent",p<.24?"visible":"hidden");
+    s.setProperty("--outlineContent",p>.08 && p<.43?"visible":"hidden");
+    s.setProperty("--modelContent",p>.36?"visible":"hidden");
     const rise = ease(range(p, 0.62, 0.84));
     s.setProperty("--photo", (1 - range(p, 0.12, 0.24)).toFixed(3));
     s.setProperty("--photoZoom", (1.18 - range(p, 0, 0.22) * 0.16).toFixed(3));
@@ -410,7 +416,7 @@ export default function LivingMap() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_55%,transparent_20%,#0a1c14_85%)]" />
 
         {/* 01 — photograph */}
-        <div className="map-photo absolute inset-0" style={{ opacity: "var(--photo)" }}>
+        <div className="map-photo absolute inset-0" style={{ opacity: "var(--photo)" } as CSSProperties}>
           <img
             src="/photos/estate-green.jpg"
             alt="The central field and tree canopy inside KHE"
@@ -431,7 +437,7 @@ export default function LivingMap() {
 
         {/* 02 — architectural outline */}
         <div
-          className="pointer-events-none absolute inset-0 flex items-end justify-center px-4 pt-56 pb-24 md:px-16 lg:items-center lg:justify-end lg:pt-24 lg:pb-10 lg:pl-[30%]"
+          className="lm-outline pointer-events-none absolute inset-0 flex items-end justify-center px-4 pt-56 pb-24 md:px-16 lg:items-center lg:justify-end lg:pt-24 lg:pb-10 lg:pl-[30%]"
           style={{ opacity: "var(--outlineVis)", "--draw": "var(--outline)" } as CSSProperties}
         >
           <div
@@ -449,7 +455,7 @@ export default function LivingMap() {
         <div
           inert={!live}
           className="lm-stage absolute inset-0 flex items-center justify-center pt-16"
-          style={{ opacity: "var(--planVis)" }}
+          style={{ opacity: "var(--planVis)" } as CSSProperties}
         >
           <div className="lm-board">
             <EstatePlan
